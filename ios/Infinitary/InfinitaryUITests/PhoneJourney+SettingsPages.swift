@@ -65,6 +65,35 @@ extension PhoneJourney {
         try await settingsRunbooks()
         tapOnPhone(app.buttons["close-phone-settings"])
         XCTAssertTrue(app.buttons["close-phone-settings"].waitForAbsence(timeout: 10))
+
+        // Diagnostic only, never merged: Automation in Arabic, pictured, for a change's Before and After.
+        app.terminate()
+        var kept: [String] = [], index = 0
+        while index < app.launchArguments.count {
+            if ["-AppleLanguages", "-AppleLocale"].contains(app.launchArguments[index]) { index += 2; continue }
+            kept.append(app.launchArguments[index]); index += 1
+        }
+        app.launchArguments = kept + ["-AppleLanguages", "(ar)", "-AppleLocale", "ar"]
+        try await launchPhoneApp(app)
+        XCTAssertTrue(settingsButton.waitForPresence(timeout: 20), app.debugDescription)
+        tapOnPhone(settingsButton, repeatDiscarded: false)
+        let automationRow = app.buttons["phone-settings-automation"]
+        XCTAssertTrue(automationRow.waitForPresence(timeout: 20), app.debugDescription)
+        waitForSteadyTarget(automationRow)
+        tapOnPhone(automationRow, repeatDiscarded: false)
+        let onceRow = app.buttons["automation-rule-\(once)"]
+        XCTAssertTrue(onceRow.waitForPresence(timeout: 20), app.debugDescription)
+        waitForSteadyTarget(onceRow)
+        for id in [morning, weekly, draft, once] { print("DIAG automation row: \(app.buttons["automation-rule-\(id)"].label)") }
+        picture("settings-automation-ar")
+        let draftRow = app.buttons["automation-rule-\(draft)"]
+        waitForSteadyTarget(draftRow)
+        tapOnPhone(draftRow, repeatDiscarded: false)
+        let ruleState = app.staticTexts["rule-state"]
+        XCTAssertTrue(ruleState.waitForPresence(timeout: 20), app.debugDescription)
+        waitForSteadyTarget(ruleState)
+        print("DIAG rule state: \(ruleState.label)")
+        picture("settings-rule-running-ar")
     }
 
     private func settingsIntelligence(from row: XCUIElement) async throws {
