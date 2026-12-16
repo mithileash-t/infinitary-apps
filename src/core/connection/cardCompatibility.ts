@@ -31,6 +31,8 @@ export const AMBIENT_MUSIC = contractChange("ambient-music");
 export const AMBIENT_PAUSE = contractChange("ambient-pause");
 export const AMBIENT_STYLE = contractChange("ambient-style");
 export const AMBIENT_AWAY = contractChange("ambient-away");
+/** The new-card chime's switch and chime in the look (`new-card-sound.md`). */
+export const NEW_CARD_SOUND = contractChange("new-card-sound");
 export const CREW_GROUPING = contractChange("crew-grouping");
 /** What crew labels show in the look, and a panel's read of it (`crew-labels.md`). */
 export const CREW_LABELS = contractChange("crew-labels");

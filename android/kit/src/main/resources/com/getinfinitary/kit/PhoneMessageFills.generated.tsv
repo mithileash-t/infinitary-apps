@@ -5845,6 +5845,7 @@ settingsPlaceWordsDiagnostics
 settingsPlaceWordsDictation		
 settingsPlaceWordsInbox		
 settingsPlaceWordsKeyboardPreset		
+settingsPlaceWordsNewCardSound		
 settingsPlaceWordsNotifications		
 settingsPlaceWordsPurge		
 settingsPlaceWordsReset		
@@ -6425,7 +6426,20 @@ settingsSharingUpdateCheck
 settingsSharingWhatWouldLeave	place	
 settingsSoundAmbientMusic		
 settingsSoundAmbientMusicDescription		
+settingsSoundChime		
+settingsSoundChimeBell		
+settingsSoundChimeBellDescription		
+settingsSoundChimeDingdong		
+settingsSoundChimeDingdongDescription		
+settingsSoundChimeDrop		
+settingsSoundChimeDropDescription		
+settingsSoundChimeGlass		
+settingsSoundChimeGlassDescription		
+settingsSoundChimeMarimba		
+settingsSoundChimeMarimbaDescription		
 settingsSoundHeading		
+settingsSoundNewCard		
+settingsSoundNewCardDescription		
 settingsSoundOwn		
 settingsSoundOwnDescribe		
 settingsSoundOwnDescription		
