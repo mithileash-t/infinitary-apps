@@ -13,7 +13,7 @@ source:
   "#language":
     "525df963d359e5a4"
   "#sound":
-    "6ac1a7ffd426bae5"
+    "de7dee8b0b05a6ac"
   "#runbooks":
     "c087bb55ce4698c1"
 title: Réglages
@@ -165,7 +165,7 @@ Appuyez dessus pour activer ou désactiver la musique ; l’interrupteur **Musiq
 Laissez le pointeur dessus et il affiche le nom de la musique en cours ; laissez-le sur le nom, ou appuyez dessus, pour choisir un autre style dans la liste qui s’ouvre en dessous.
 La recherche de commandes propose aussi **Lire ou arrêter la musique d’ambiance** et **Choisir la musique d’ambiance**.
 
-**Son des nouvelles cartes** joue un court carillon à chaque nouvelle carte, pour que vous la remarquiez sans regarder la fenêtre.
+**Son des nouvelles cartes** joue un court carillon à chaque nouvelle carte tant que la fenêtre de l’app est ouverte, même réduite ou derrière d’autres fenêtres.
 Il est désactivé tant que vous ne l’activez pas.
 Des cartes qui arrivent ensemble jouent un seul carillon, et il se tait pendant que vous dictez ou que le son ou l’enregistrement d’une carte est lu.
 **Carillon** choisit le son parmi **Quinte de verre**, le son par défaut, **Petite cloche**, **Marimba**, **Goutte douce** et **Ding-dong**, et le joue une fois quand vous le choisissez.

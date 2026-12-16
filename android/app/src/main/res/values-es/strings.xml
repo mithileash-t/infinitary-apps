@@ -7379,7 +7379,7 @@
     <string name="settingsSoundChimeMarimbaDescription">Tres notas rápidas de madera, ascendentes.</string>
     <string name="settingsSoundHeading">Sonido</string>
     <string name="settingsSoundNewCard">Sonido para tarjetas nuevas</string>
-    <string name="settingsSoundNewCardDescription">Suena una campanilla corta cada vez que llega una tarjeta nueva, para que la notes sin mirar la ventana.</string>
+    <string name="settingsSoundNewCardDescription">Suena una campanilla corta cada vez que llega una tarjeta nueva mientras la ventana de la app está abierta, aunque esté minimizada o detrás de otras ventanas.</string>
     <string name="settingsSoundOwn">Tu propia música</string>
     <string name="settingsSoundOwnDescribe">Describe la tuya</string>
     <string name="settingsSoundOwnDescription">Describe la música que quieres y tu primer oficial la escribe como un estilo para los instrumentos propios de la app, en la lista Tuyos.</string>

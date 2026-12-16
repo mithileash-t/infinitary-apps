@@ -6208,7 +6208,7 @@
 "settingsSoundChimeMarimbaDescription" = "빠른 나무 음 세 개가 올라가요.";
 "settingsSoundHeading" = "사운드";
 "settingsSoundNewCard" = "새 카드 알림음";
-"settingsSoundNewCardDescription" = "새 카드가 도착할 때마다 짧은 차임을 울려서, 창을 보지 않아도 알 수 있어요.";
+"settingsSoundNewCardDescription" = "앱 창이 열려 있는 동안 새 카드가 도착할 때마다 짧은 차임을 울려요. 창을 최소화했거나 다른 창 뒤에 있어도 울려요.";
 "settingsSoundOwn" = "나만의 음악";
 "settingsSoundOwnDescribe" = "직접 설명하기";
 "settingsSoundOwnDescription" = "원하는 음악을 설명하면 일등항해사가 앱의 악기로 연주할 스타일로 만들어 내 스타일 아래에 둡니다.";

@@ -2116,7 +2116,7 @@
   "settingsSoundChimeMarimbaDescription": "Três notas rápidas de madeira, subindo.",
   "settingsSoundHeading": "Som",
   "settingsSoundNewCard": "Som para cartões novos",
-  "settingsSoundNewCardDescription": "Toca um sino curto sempre que chega um cartão novo, para você notar sem olhar para a janela.",
+  "settingsSoundNewCardDescription": "Toca um sino curto sempre que chega um cartão novo enquanto a janela do app está aberta, mesmo minimizada ou atrás de outras janelas.",
   "settingsSoundOwn": "Sua própria música",
   "settingsSoundOwnDescribe": "Descrever a sua",
   "settingsSoundOwnDescription": "Descreva a música que você quer, e seu imediato a escreve como um estilo para os instrumentos do próprio app, listado em Seus.",

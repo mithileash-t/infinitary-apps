@@ -7,7 +7,7 @@ import { resizeWindow } from "./layout";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE } from "./mockProvider";
 import { readSavedData } from "./savedData";
 import { assertSettingsFits, settingRow } from "./settings";
-import { shownCard } from "./stack";
+import { pushCards, shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
@@ -15,8 +15,10 @@ import { focusOn, pressKey } from "./windowKeys";
  * until turned on; the captain's picks: Glass fifth by default and the other
  * chimes in a list). In the real app, by keys, the switch turns on and a
  * chime is picked, which plays once; an answer card the first mate raises
- * plays it; both choices are saved and still there after the app reopens,
- * and the rows fit the smallest window.
+ * plays it, and so does a card listed while the app has hidden the window
+ * (the Settings line promises the chime while minimized or behind other
+ * windows); both choices are saved and still there after the app
+ * reopens, and the rows fit the smallest window.
  * Fixture: isolated HOME and userData, the mock provider answering as the
  * first mate. The window counts each chime it played on the document
  * (docs/new-card-sound.md, "Seeing it in a test").
@@ -80,6 +82,39 @@ test("turns the new-card chime on by keys, plays the picked chime for a new card
     await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible();
     await expect.poll(() => sounds(page)).toBe(before + 1);
     expect(await lastChime(page)).toBe("bell");
+
+    // The app hides its window, and a card listed to it then still plays the
+    // chime: nothing in the window waits for it to be shown. Where a window
+    // manager reports the hide to the page, as on a Mac or Windows, the page
+    // reads hidden too, as when minimized or behind other windows; a Linux
+    // virtual display has none, so there the page still reads visible.
+    // A card listed within the last chime's second of quiet plays nothing,
+    // so each try lists one more new card until one lands after the quiet.
+    const heard = await sounds(page);
+    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.hide());
+    expect(
+      await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.isVisible()),
+    ).toBe(false);
+    const listed = await page.evaluate(() => window.infinitary.cards.list());
+    const answer = listed.find((card) => card.title === MOCK_ANSWER_TITLE);
+    if (!answer) throw new Error("the first mate's answer card is not listed");
+    let tries = 0;
+    await expect
+      .poll(
+        async () => {
+          tries += 1;
+          const arrived = Array.from({ length: tries }, (_, n) => ({
+            ...answer,
+            id: `${answer.id}-while-hidden-${n}`,
+            lifecycleId: `while-hidden-${n}`,
+          }));
+          await pushCards(app, [...listed, ...arrived]);
+          return sounds(page);
+        },
+        { intervals: [500] },
+      )
+      .toBe(heard + 1);
+    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.show());
     await launched.close();
 
     launched = await launchApp({ withMockProvider: true, userDataDir, homeDir });

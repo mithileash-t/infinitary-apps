@@ -13,7 +13,7 @@ source:
   "#language":
     "525df963d359e5a4"
   "#sound":
-    "6ac1a7ffd426bae5"
+    "de7dee8b0b05a6ac"
   "#runbooks":
     "c087bb55ce4698c1"
 title: Einstellungen
@@ -165,7 +165,7 @@ Drück ihn, um die Musik ein- oder auszuschalten; der Schalter **Ambient-Musik**
 Lass den Zeiger darauf ruhen, und er zeigt den Namen der Musik, die gerade spielt; lass ihn auf dem Namen ruhen oder drück ihn, um einen anderen Stil aus der Liste darunter zu wählen.
 Auch die Befehlssuche hat **Ambient-Musik abspielen oder stoppen** und **Ambient-Musik auswählen**.
 
-**Ton für neue Karten** spielt bei jeder neuen Karte einen kurzen Klang, damit du sie bemerkst, ohne auf das Fenster zu schauen.
+**Ton für neue Karten** spielt bei jeder neuen Karte einen kurzen Klang, solange das Fenster der App geöffnet ist, auch wenn es minimiert ist oder hinter anderen Fenstern liegt.
 Er ist aus, bis du ihn einschaltest.
 Karten, die zusammen ankommen, spielen einen Klang, und er bleibt still, während du diktierst oder während der Ton oder die Aufnahme einer Karte läuft.
 **Klang** wählt den Ton aus **Glasquinte**, dem Standard, **Kleine Glocke**, **Marimba**, **Sanfter Tropfen** und **Ding-Dong** und spielt ihn einmal, sobald du ihn wählst.

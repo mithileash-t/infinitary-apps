@@ -13,10 +13,10 @@
 // `data-new-card-chime` names the last chime it played.
 
 import { type NewCardChime, newCardChimeOf } from "@shared/newCardChimes";
+import { shouldHush } from "../ambient/ambient";
 import { useShellStore } from "../app/store";
 import { CHIMES } from "./newCardChimes";
 import { onNewCards } from "./newCardSignal";
-import { useCardSound } from "./playingSound";
 
 /** The quiet after a chime ends before another may play, in seconds. */
 export const QUIET_AFTER_CHIME_SECONDS = 1;
@@ -59,11 +59,6 @@ export function previewChime(chime: string): void {
   document.documentElement.dataset.newCardPreviews = String(previewed);
 }
 
-function quietMoment(): boolean {
-  const sound = useCardSound.getState();
-  return useShellStore.getState().recording || sound.playing || sound.demo;
-}
-
 /**
  * Plays the chosen chime as new cards arrive, in the main window only; call
  * once the saved look is read. Returns the unsubscribe.
@@ -72,8 +67,9 @@ export function followNewCardSound(): () => void {
   let quietUntil = 0;
   return onNewCards(() => {
     const { newCardSound, newCardChime } = useShellStore.getState();
-    if (!newCardSound || quietMoment()) return;
-    const now = Date.now();
+    if (!newCardSound || shouldHush()) return;
+    // The page's own clock, which never runs backward as the wall clock can.
+    const now = performance.now();
     if (now < quietUntil) return;
     const seconds = playChime(newCardChimeOf(newCardChime));
     if (seconds === null) return;

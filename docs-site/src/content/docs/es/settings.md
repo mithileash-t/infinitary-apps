@@ -13,7 +13,7 @@ source:
   "#language":
     "525df963d359e5a4"
   "#sound":
-    "6ac1a7ffd426bae5"
+    "de7dee8b0b05a6ac"
   "#runbooks":
     "c087bb55ce4698c1"
 title: Configuración
@@ -165,7 +165,7 @@ Presiónalo para activar o desactivar la música; el interruptor **Música ambie
 Deja el puntero sobre él y muestra el nombre de la música que suena; déjalo sobre el nombre, o presiónalo, para elegir otro estilo de la lista que aparece debajo.
 La búsqueda de comandos también tiene **Reproducir o detener la música ambiental** y **Elegir la música ambiental**.
 
-**Sonido para tarjetas nuevas** hace sonar una campanilla corta cada vez que llega una tarjeta nueva, para que la notes sin mirar la ventana.
+**Sonido para tarjetas nuevas** hace sonar una campanilla corta cada vez que llega una tarjeta nueva mientras la ventana de la app está abierta, aunque esté minimizada o detrás de otras ventanas.
 Está apagado hasta que lo enciendas.
 Las tarjetas que llegan juntas suenan una sola vez, y se queda en silencio mientras dictas o mientras suena el audio o la grabación de una tarjeta.
 **Campanilla** elige el sonido entre **Quinta de cristal**, la predeterminada, **Campana pequeña**, **Marimba**, **Gota suave** y **Din-don**, y lo hace sonar una vez al elegirlo.

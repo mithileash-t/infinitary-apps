@@ -7613,7 +7613,7 @@
     <string name="settingsSoundChimeMarimbaDescription">Три быстрые деревянные ноты, вверх.</string>
     <string name="settingsSoundHeading">Звук</string>
     <string name="settingsSoundNewCard">Звук новых карточек</string>
-    <string name="settingsSoundNewCardDescription">Играет короткий сигнал при каждой новой карточке, чтобы вы заметили её, не глядя на окно.</string>
+    <string name="settingsSoundNewCardDescription">Играет короткий сигнал при каждой новой карточке, пока окно приложения открыто, даже если оно свёрнуто или находится за другими окнами.</string>
     <string name="settingsSoundOwn">Своя музыка</string>
     <string name="settingsSoundOwnDescribe">Описать свою</string>
     <string name="settingsSoundOwnDescription">Опишите музыку, которую хотите, и ваш старпом напишет её как стиль для собственных инструментов приложения — он появится в группе «Ваши».</string>

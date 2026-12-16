@@ -6911,7 +6911,7 @@
     <string name="settingsSoundChimeMarimbaDescription">Ba nốt gỗ nhanh đi lên.</string>
     <string name="settingsSoundHeading">Âm thanh</string>
     <string name="settingsSoundNewCard">Âm báo thẻ mới</string>
-    <string name="settingsSoundNewCardDescription">Phát một tiếng chuông ngắn mỗi khi có thẻ mới, để bạn nhận ra mà không cần nhìn cửa sổ.</string>
+    <string name="settingsSoundNewCardDescription">Phát một tiếng chuông ngắn mỗi khi có thẻ mới trong lúc cửa sổ ứng dụng đang mở, kể cả khi nó được thu nhỏ hoặc nằm sau các cửa sổ khác.</string>
     <string name="settingsSoundOwn">Nhạc của riêng bạn</string>
     <string name="settingsSoundOwnDescribe">Mô tả phong cách riêng</string>
     <string name="settingsSoundOwnDescription">Mô tả bản nhạc bạn muốn, thuyền phó của bạn sẽ viết thành một phong cách cho nhạc cụ của ứng dụng và liệt kê trong mục Của bạn.</string>

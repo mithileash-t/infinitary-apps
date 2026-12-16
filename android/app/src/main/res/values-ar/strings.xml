@@ -8081,7 +8081,7 @@
     <string name="settingsSoundChimeMarimbaDescription">ثلاث نغمات خشبية سريعة صاعدة.</string>
     <string name="settingsSoundHeading">الصوت</string>
     <string name="settingsSoundNewCard">صوت للبطاقات الجديدة</string>
-    <string name="settingsSoundNewCardDescription">يُشغّل نغمة قصيرة كلما وصلت بطاقة جديدة، لتلاحظها دون مراقبة النافذة.</string>
+    <string name="settingsSoundNewCardDescription">يُشغّل نغمة قصيرة كلما وصلت بطاقة جديدة ما دامت نافذة التطبيق مفتوحة، حتى لو كانت مصغّرة أو خلف نوافذ أخرى.</string>
     <string name="settingsSoundOwn">موسيقاك الخاصة</string>
     <string name="settingsSoundOwnDescribe">صف موسيقاك</string>
     <string name="settingsSoundOwnDescription">صف الموسيقى التي تريدها، فيكتبها نائب القبطان نمطًا لآلات التطبيق نفسه، ويضعه تحت أنماطك.</string>

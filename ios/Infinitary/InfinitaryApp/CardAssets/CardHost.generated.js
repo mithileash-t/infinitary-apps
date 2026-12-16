@@ -180004,33 +180004,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSoundNewCardDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `يُشغّل نغمة قصيرة كلما وصلت بطاقة جديدة، لتلاحظها دون مراقبة النافذة.`;
+        return `يُشغّل نغمة قصيرة كلما وصلت بطاقة جديدة ما دامت نافذة التطبيق مفتوحة، حتى لو كانت مصغّرة أو خلف نوافذ أخرى.`;
       case "de":
-        return `Spielt bei jeder neuen Karte einen kurzen Klang, damit du sie bemerkst, ohne auf das Fenster zu schauen.`;
+        return `Spielt bei jeder neuen Karte einen kurzen Klang, solange das Fenster der App geöffnet ist, auch wenn es minimiert ist oder hinter anderen Fenstern liegt.`;
       case "es":
-        return `Suena una campanilla corta cada vez que llega una tarjeta nueva, para que la notes sin mirar la ventana.`;
+        return `Suena una campanilla corta cada vez que llega una tarjeta nueva mientras la ventana de la app está abierta, aunque esté minimizada o detrás de otras ventanas.`;
       case "fr":
-        return `Joue un court carillon à chaque nouvelle carte, pour que vous la remarquiez sans regarder la fenêtre.`;
+        return `Joue un court carillon à chaque nouvelle carte tant que la fenêtre de l’app est ouverte, même réduite ou derrière d’autres fenêtres.`;
       case "ja":
-        return `新しいカードが届くたびに短いチャイムを鳴らすので、ウインドウを見ていなくても気づけます。`;
+        return `アプリのウインドウが開いている間、新しいカードが届くたびに短いチャイムを鳴らします。最小化していても、ほかのウインドウの後ろにあっても鳴ります。`;
       case "ko":
-        return `새 카드가 도착할 때마다 짧은 차임을 울려서, 창을 보지 않아도 알 수 있어요.`;
+        return `앱 창이 열려 있는 동안 새 카드가 도착할 때마다 짧은 차임을 울려요. 창을 최소화했거나 다른 창 뒤에 있어도 울려요.`;
       case "pt-BR":
-        return `Toca um sino curto sempre que chega um cartão novo, para você notar sem olhar para a janela.`;
+        return `Toca um sino curto sempre que chega um cartão novo enquanto a janela do app está aberta, mesmo minimizada ou atrás de outras janelas.`;
       case "ru":
-        return `Играет короткий сигнал при каждой новой карточке, чтобы вы заметили её, не глядя на окно.`;
+        return `Играет короткий сигнал при каждой новой карточке, пока окно приложения открыто, даже если оно свёрнуто или находится за другими окнами.`;
       case "vi":
-        return `Phát một tiếng chuông ngắn mỗi khi có thẻ mới, để bạn nhận ra mà không cần nhìn cửa sổ.`;
+        return `Phát một tiếng chuông ngắn mỗi khi có thẻ mới trong lúc cửa sổ ứng dụng đang mở, kể cả khi nó được thu nhỏ hoặc nằm sau các cửa sổ khác.`;
       case "zh-Hans":
-        return `每有新卡片到达时播放一声短促的提示音，不看窗口也能注意到。`;
+        return `应用窗口打开时，每有新卡片到达就播放一声短促的提示音；窗口最小化或被其他窗口遮挡时也会播放。`;
       case "zh-Hant":
-        return `每有新卡片抵達時播放一聲短促的提示音，不看視窗也能注意到。`;
+        return `應用程式視窗開啟時，每有新卡片抵達就播放一聲短促的提示音；視窗縮到最小或被其他視窗擋住時也會播放。`;
       case "en-XA":
-        return `[Þļáýš á šĥöŕţ çĥîɱé éáçĥ ţîɱé á ñéŵ çáŕð áŕŕîṽéš, šö ýöû ñöţîçé îţ ŵîţĥöûţ ŵáţçĥîñĝ ţĥé ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þļáýš á šĥöŕţ çĥîɱé éáçĥ ţîɱé á ñéŵ çáŕð áŕŕîṽéš ŵĥîļé ţĥé áþþ ŵîñðöŵ îš öþéñ, éṽéñ ŵĥéñ îţ îš ɱîñîɱîžéð öŕ ƀéĥîñð öţĥéŕ ŵîñðöŵš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Plays a short chime each time a new card arrives, so you notice it without watching the window.‬`;
+        return `‮Plays a short chime each time a new card arrives while the app window is open, even when it is minimized or behind other windows.‬`;
     }
-    return `Plays a short chime each time a new card arrives, so you notice it without watching the window.`;
+    return `Plays a short chime each time a new card arrives while the app window is open, even when it is minimized or behind other windows.`;
   }
   function settingsSoundOwn() {
     switch (currentLanguage()) {

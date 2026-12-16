@@ -6206,7 +6206,7 @@
 "settingsSoundChimeMarimbaDescription" = "ثلاث نغمات خشبية سريعة صاعدة.";
 "settingsSoundHeading" = "الصوت";
 "settingsSoundNewCard" = "صوت للبطاقات الجديدة";
-"settingsSoundNewCardDescription" = "يُشغّل نغمة قصيرة كلما وصلت بطاقة جديدة، لتلاحظها دون مراقبة النافذة.";
+"settingsSoundNewCardDescription" = "يُشغّل نغمة قصيرة كلما وصلت بطاقة جديدة ما دامت نافذة التطبيق مفتوحة، حتى لو كانت مصغّرة أو خلف نوافذ أخرى.";
 "settingsSoundOwn" = "موسيقاك الخاصة";
 "settingsSoundOwnDescribe" = "صف موسيقاك";
 "settingsSoundOwnDescription" = "صف الموسيقى التي تريدها، فيكتبها نائب القبطان نمطًا لآلات التطبيق نفسه، ويضعه تحت أنماطك.";

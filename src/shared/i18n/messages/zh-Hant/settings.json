@@ -2034,7 +2034,7 @@
   "settingsSoundChimeMarimbaDescription": "三個輕快的木質音，逐級上升。",
   "settingsSoundHeading": "聲音",
   "settingsSoundNewCard": "新卡片提示音",
-  "settingsSoundNewCardDescription": "每有新卡片抵達時播放一聲短促的提示音，不看視窗也能注意到。",
+  "settingsSoundNewCardDescription": "應用程式視窗開啟時，每有新卡片抵達就播放一聲短促的提示音；視窗縮到最小或被其他視窗擋住時也會播放。",
   "settingsSoundOwn": "你自己的音樂",
   "settingsSoundOwnDescribe": "描述你自己的",
   "settingsSoundOwnDescription": "描述你想聽的音樂，你的大副會把它寫成一種用應用程式內建樂器演奏的風格，列在「你的」下面。",

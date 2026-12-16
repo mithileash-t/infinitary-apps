@@ -949,7 +949,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       // never held; the first list the window reads holds none new.
       const now = get();
       announceNewCards(
-        seeded ? stackOf(now).flatMap((entry) => (isHeldEntry(entry) ? [] : [entry.id])) : [],
+        seeded ? stackOf(now).filter((entry) => !isHeldEntry(entry)) : [],
         now.cards,
       );
     },

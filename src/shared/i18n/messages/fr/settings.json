@@ -2116,7 +2116,7 @@
   "settingsSoundChimeMarimbaDescription": "Trois notes de bois rapides, ascendantes.",
   "settingsSoundHeading": "Son",
   "settingsSoundNewCard": "Son des nouvelles cartes",
-  "settingsSoundNewCardDescription": "Joue un court carillon à chaque nouvelle carte, pour que vous la remarquiez sans regarder la fenêtre.",
+  "settingsSoundNewCardDescription": "Joue un court carillon à chaque nouvelle carte tant que la fenêtre de l’app est ouverte, même réduite ou derrière d’autres fenêtres.",
   "settingsSoundOwn": "Votre propre musique",
   "settingsSoundOwnDescribe": "Décrire la vôtre",
   "settingsSoundOwnDescription": "Décrivez la musique que vous voulez, et votre second l’écrit comme un style pour les instruments de l’app, listé sous Les vôtres.",

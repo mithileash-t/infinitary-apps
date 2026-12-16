@@ -14,8 +14,9 @@ import { openSize, openWindow } from "./window";
  * default, the other chimes in a list, and one chime for cards arriving
  * together). Turned on in Settings → Appearance by Tab and Space, a chime
  * picked from the list plays once, then each list of new cards plays the
- * chosen chime once, with a second of quiet after it; a revision, a quiet
- * moment, a window without audio and the switch turned off play none.
+ * chosen chime once, with a second of quiet after it that a wall clock set
+ * back does not stretch; a revision, a quiet moment, a window without audio
+ * and the switch turned off play none.
  * The window counts what it played on the document (src/renderer/src/cards/newCardSound.ts).
  */
 
@@ -41,9 +42,9 @@ const switchOf = () =>
 const chimeList = () =>
   document.querySelector<HTMLSelectElement>('[data-setting="new-card-chime"] select');
 
-/** Past any chime and the second of quiet after it, on the window's clock. */
+/** Past any chime and the second of quiet after it, on the page's own clock. */
 function afterTheQuiet(): void {
-  vi.setSystemTime(Date.now() + 5_000);
+  vi.advanceTimersByTime(5_000);
 }
 
 afterEach(() => {
@@ -109,7 +110,7 @@ test("Sound for new cards chimes once per list of new cards, and only then", asy
   await userEvent.keyboard("{Escape}");
 
   // Section: one new card plays the bell; two more within its quiet play nothing.
-  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.useFakeTimers({ toFake: ["Date", "performance"] });
   arrive(3);
   await expect.poll(sounds).toBe("1");
   expect(root().newCardChime).toBe("bell");
@@ -122,6 +123,8 @@ test("Sound for new cards chimes once per list of new cards, and only then", asy
   arrive(5, TITLES[1]);
   await expect.poll(() => useShellStore.getState().cards[1]?.body).toContain("Again.");
   expect(sounds()).toBe("1");
+  // A wall clock set back an hour keeps no quiet: the quiet runs on the page's own clock.
+  vi.setSystemTime(Date.now() - 3_600_000);
   arrive(7);
   await expect.poll(sounds).toBe("2");
 

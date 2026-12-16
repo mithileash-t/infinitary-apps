@@ -5597,7 +5597,7 @@
   {"said":{"m":"settingsSoundChimeMarimbaDescription"},"words":"Three quick wooden notes rising."},
   {"said":{"m":"settingsSoundHeading"},"words":"Sound"},
   {"said":{"m":"settingsSoundNewCard"},"words":"Sound for new cards"},
-  {"said":{"m":"settingsSoundNewCardDescription"},"words":"Plays a short chime each time a new card arrives, so you notice it without watching the window."},
+  {"said":{"m":"settingsSoundNewCardDescription"},"words":"Plays a short chime each time a new card arrives while the app window is open, even when it is minimized or behind other windows."},
   {"said":{"m":"settingsSoundOwn"},"words":"Your own music"},
   {"said":{"m":"settingsSoundOwnDescribe"},"words":"Describe your own"},
   {"said":{"m":"settingsSoundOwnDescription"},"words":"Describe the music you want, and your first mate writes it as a style for the app’s own instruments, listed under Yours."},

@@ -7379,7 +7379,7 @@
     <string name="settingsSoundChimeMarimbaDescription">Três notas rápidas de madeira, subindo.</string>
     <string name="settingsSoundHeading">Som</string>
     <string name="settingsSoundNewCard">Som para cartões novos</string>
-    <string name="settingsSoundNewCardDescription">Toca um sino curto sempre que chega um cartão novo, para você notar sem olhar para a janela.</string>
+    <string name="settingsSoundNewCardDescription">Toca um sino curto sempre que chega um cartão novo enquanto a janela do app está aberta, mesmo minimizada ou atrás de outras janelas.</string>
     <string name="settingsSoundOwn">Sua própria música</string>
     <string name="settingsSoundOwnDescribe">Descrever a sua</string>
     <string name="settingsSoundOwnDescription">Descreva a música que você quer, e seu imediato a escreve como um estilo para os instrumentos do próprio app, listado em Seus.</string>

@@ -7145,7 +7145,7 @@
     <string name="settingsSoundChimeMarimbaDescription">Drei schnelle Holztöne, aufsteigend.</string>
     <string name="settingsSoundHeading">Ton</string>
     <string name="settingsSoundNewCard">Ton für neue Karten</string>
-    <string name="settingsSoundNewCardDescription">Spielt bei jeder neuen Karte einen kurzen Klang, damit du sie bemerkst, ohne auf das Fenster zu schauen.</string>
+    <string name="settingsSoundNewCardDescription">Spielt bei jeder neuen Karte einen kurzen Klang, solange das Fenster der App geöffnet ist, auch wenn es minimiert ist oder hinter anderen Fenstern liegt.</string>
     <string name="settingsSoundOwn">Deine eigene Musik</string>
     <string name="settingsSoundOwnDescribe">Eigene beschreiben</string>
     <string name="settingsSoundOwnDescription">Beschreib die Musik, die du möchtest, und dein erster Offizier schreibt sie als Stil für die eigenen Instrumente der App, aufgeführt unter Deine.</string>

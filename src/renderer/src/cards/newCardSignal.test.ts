@@ -8,8 +8,8 @@ import { forgetHeldCards, onNewCards } from "./newCardSignal";
  * Which lists the new-card chime answers (issue #396: "a short sound on
  * every new card"; the captain's answer on cards arriving together: one
  * chime per arrival). Each list the window applies that brings cards it
- * never held is one announcement, with the count of those cards; nothing
- * else is.
+ * never held on its stage in their lifecycle is one announcement, with the
+ * count of those cards; nothing else is.
  */
 
 const focus = vi.hoisted(() => ({
@@ -97,5 +97,29 @@ describe("the new-card chime's arrivals", () => {
     apply([a, other]);
     expect(useShellStore.getState().heldBackCardIds).toEqual([]);
     expect(heard).toEqual([]);
+  });
+
+  it("announces a crewmate's card when its close-out brings it to the stage, not when first listed", () => {
+    const a = ready("a");
+    apply([a]);
+    // The core lists a crewmate's new card while it awaits its author's close-out, off the stage.
+    apply([a, ready("plan", { author: "crewmate", awaiting: "close-out" })]);
+    expect(heard).toEqual([]);
+    apply([a, ready("plan", { author: "crewmate" })]);
+    expect(heard).toEqual([1]);
+  });
+
+  it("announces a card raised again under the same id in a new lifecycle, not its revisions", () => {
+    const a = ready("a", { lifecycleId: "a-1" });
+    apply([a]);
+    apply([a, ready("stall", { lifecycleId: "stall-1" })]);
+    expect(heard).toEqual([1]);
+    // The card ends, then the host raises it again under its fixed id: a reopen starts a lifecycle.
+    apply([a]);
+    const again = ready("stall", { lifecycleId: "stall-2" });
+    apply([a, again]);
+    expect(heard).toEqual([1, 1]);
+    apply([a, { ...again, body: "stall, revised" }]);
+    expect(heard).toEqual([1, 1]);
   });
 });

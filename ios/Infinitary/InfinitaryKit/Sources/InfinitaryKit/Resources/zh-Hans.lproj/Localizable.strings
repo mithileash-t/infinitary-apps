@@ -6206,7 +6206,7 @@
 "settingsSoundChimeMarimbaDescription" = "三个轻快的木质音，逐级上升。";
 "settingsSoundHeading" = "声音";
 "settingsSoundNewCard" = "新卡片提示音";
-"settingsSoundNewCardDescription" = "每有新卡片到达时播放一声短促的提示音，不看窗口也能注意到。";
+"settingsSoundNewCardDescription" = "应用窗口打开时，每有新卡片到达就播放一声短促的提示音；窗口最小化或被其他窗口遮挡时也会播放。";
 "settingsSoundOwn" = "你自己的音乐";
 "settingsSoundOwnDescribe" = "描述你自己的";
 "settingsSoundOwnDescription" = "描述你想听的音乐，你的大副会把它写成一种用应用自带乐器演奏的风格，列在“你的”下面。";

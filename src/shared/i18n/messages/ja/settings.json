@@ -2034,7 +2034,7 @@
   "settingsSoundChimeMarimbaDescription": "木の音が3つ、すばやく上がっていきます。",
   "settingsSoundHeading": "サウンド",
   "settingsSoundNewCard": "新しいカードの通知音",
-  "settingsSoundNewCardDescription": "新しいカードが届くたびに短いチャイムを鳴らすので、ウインドウを見ていなくても気づけます。",
+  "settingsSoundNewCardDescription": "アプリのウインドウが開いている間、新しいカードが届くたびに短いチャイムを鳴らします。最小化していても、ほかのウインドウの後ろにあっても鳴ります。",
   "settingsSoundOwn": "自分だけの音楽",
   "settingsSoundOwnDescribe": "自分で説明する",
   "settingsSoundOwnDescription": "聴きたい音楽を説明すると、一等航海士がアプリの楽器で鳴らすスタイルとして書き、「あなたのスタイル」に並べます。",

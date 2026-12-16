@@ -2157,7 +2157,7 @@
   "settingsSoundChimeMarimbaDescription": "Три быстрые деревянные ноты, вверх.",
   "settingsSoundHeading": "Звук",
   "settingsSoundNewCard": "Звук новых карточек",
-  "settingsSoundNewCardDescription": "Играет короткий сигнал при каждой новой карточке, чтобы вы заметили её, не глядя на окно.",
+  "settingsSoundNewCardDescription": "Играет короткий сигнал при каждой новой карточке, пока окно приложения открыто, даже если оно свёрнуто или находится за другими окнами.",
   "settingsSoundOwn": "Своя музыка",
   "settingsSoundOwnDescribe": "Описать свою",
   "settingsSoundOwnDescription": "Опишите музыку, которую хотите, и ваш старпом напишет её как стиль для собственных инструментов приложения — он появится в группе «Ваши».",
