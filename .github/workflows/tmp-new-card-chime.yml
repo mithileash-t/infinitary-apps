@@ -1,0 +1,80 @@
+name: tmp new-card chime on Mac and Windows
+
+# Temporary, never merged: runs the new-card chime's journeys on GitHub's
+# hosted Mac and Windows once, for that change's live proof. The branch that
+# carries this file is deleted after the run.
+
+on:
+  push:
+    branches: [tmp/check-mac-windows-new-card-chime]
+
+permissions:
+  contents: read
+
+env:
+  PORTABLE_GIT: https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/PortableGit-2.56.1-64-bit.7z.exe
+  PORTABLE_GIT_SHA256: 9dd04a608ceb5f6ab32a73709e0ecb159d211da71b697c45ff81f6dd0c6b49c7
+
+jobs:
+  journeys:
+    name: New-card chime journeys (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Git Bash for the job's own steps
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'PortableGit.7z.exe'
+          Invoke-WebRequest -Uri $env:PORTABLE_GIT -OutFile $archive
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower() -ne $env:PORTABLE_GIT_SHA256) { throw 'the portable Git download differs from its release' }
+          $dir = Join-Path $env:RUNNER_TEMP 'job-git'
+          $p = Start-Process $archive -ArgumentList '-y', "-o$dir" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "the portable Git unpacked with $($p.ExitCode)" }
+          Add-Content $env:GITHUB_PATH (Join-Path $dir 'cmd')
+          Add-Content $env:GITHUB_PATH (Join-Path $dir 'bin')
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        timeout-minutes: 25
+      - run: pnpm build
+      - name: New-card journey and the minimized, covered and hidden probe, three rounds each
+        id: chime
+        env:
+          INFINITARY_E2E_RUN_MINUTES: 40
+        run: |
+          set -o pipefail
+          mkdir -p run-logs
+          pnpm exec playwright test tests/e2e/new-card-sound.spec.ts tests/e2e/zz-hidden-chime-probe.spec.ts \
+            --no-deps --repeat-each=3 --retries=0 --workers=1 --reporter=list 2>&1 | tee run-logs/chime.log
+      - name: Ambient-music journey once
+        if: ${{ always() && steps.chime.outcome != 'skipped' }}
+        env:
+          INFINITARY_E2E_RUN_MINUTES: 20
+        run: |
+          set -o pipefail
+          pnpm exec playwright test tests/e2e/ambient-music.spec.ts \
+            --no-deps --retries=0 --workers=1 --reporter=list 2>&1 | tee run-logs/ambient.log
+      - name: Keep the logs and results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chime-${{ matrix.os }}
+          path: |
+            run-logs/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 3
